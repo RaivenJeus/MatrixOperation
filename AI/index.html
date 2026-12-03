@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MatrixLab | Welcome</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Theme -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+</head>
+
+<body class="landing">
+
+  <!-- Floaters -->
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <main class="landing-card">
+    <div class="landing-mark">[ A ]</div>
+    <div class="brand">MatrixLab · Learning tool</div>
+    <h1>Learn Matrix Operations</h1>
+    <p>Explore Transpose, Minor, Cofactor, Adjoint, and Inverse with a simple interactive matrix calculator.</p>
+    <a class="start-btn" href="matrix.html">Get Started <span aria-hidden="true">→</span></a>
+  </main>
+
+  <script>
+    const symbols = ['[ ]', 'Aᵀ', 'A⁻¹', '|A|', 'det', 'adj', '1 0', '0 1', '∑', '×', 'π', '2 3', '−1', '[ A ]', 'Mᵢⱼ', 'Cᵢⱼ'];
+    const rnd = (min, max) => min + Math.random() * (max - min);
+    const box = document.getElementById('floaters');
+
+    for (let i = 0; i < 26; i++) {
+      const el = document.createElement('span');
+      el.className = 'floater';
+      el.textContent = symbols[i % symbols.length];
+      el.style.cssText =
+        `--x:${rnd(0, 95)}%;--s:${rnd(18, 56)}px;--d:${rnd(14, 30)}s;--delay:-${rnd(0, 30)}s;` +
+        `--o:${rnd(0.08, 0.25)};--drift:${rnd(-80, 80)}px;--r:${rnd(-40, 40)}deg`;
+      box.append(el);
+    }
+  </script>
+
+</body>
+
+</html>
